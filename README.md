@@ -43,6 +43,13 @@ Development order: ge-gxm completion → ge-bench → adrenaline-native-res inte
 
 ## Build and test
 
+The live integration's existing capture regressions run in the NativeRes fork
+with `cargo test --locked -p nativeres-core ge_capture::tests`. They cover
+display-target writes, reused list IDs, and fresh command words across stalls.
+They do not establish the failure mechanism in retail games. For that evidence
+boundary and device status, see the fork's
+[M3 recovery notes](https://github.com/mrfiskare/adrenaline-native-res/blob/main/docs/m3-recovery.md).
+
 Nothing is implemented yet. The implementation session will deliver either a host-testable Rust module
 with a fork patch, or a patch set against the fork's `core`, with `cargo test` host tests and documented
 target build steps. Until then there is nothing to build.
