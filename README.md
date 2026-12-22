@@ -4,8 +4,9 @@
 
 Cheaper, still-faithful acquisition of GE commands and data from live PSP execution: hooks, walking, copying and handoff to the renderer.
 
-**Status: Planned · scaffold only.** This repository currently holds documentation and an implementation
-prompt. No code, tests, CI or releases exist yet.
+**Status: implemented in the fork.** The capture is `core/src/ge_capture.rs` in
+[adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res); how it works, its limits and its log
+lines are in the fork's `docs/ge-integration.md`. This repository holds documentation only.
 
 ## Purpose
 
@@ -33,7 +34,7 @@ The ecosystem draws PSP games at the Vita's native 960×544 with GXM, alongside 
 | [ge-gxm](https://github.com/mrfiskare/ge-gxm) | PSP GE → Vita GXM translation core | In development |
 | [ge-bench](https://github.com/mrfiskare/ge-bench) | Baselines, profiling and regression measurements | Software verified; hardware deferred |
 | [adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res) | Integration fork of NativeRes; the final product | Fork · integration planned |
-| **ge-capture** (this repository) | Low-overhead, faithful live GE capture and transport | Planned · scaffold only |
+| **ge-capture** (this repository) | Low-overhead, faithful live GE capture and transport | Implemented in the fork; documentation only here |
 | [ge-cache](https://github.com/mrfiskare/ge-cache) | Graphics resource reuse and invalidation | Planned · scaffold only |
 | [ge-fast](https://github.com/mrfiskare/ge-fast) | Measured performance patches for ge-gxm | Planned · scaffold only |
 | [ge-present](https://github.com/mrfiskare/ge-present) | Nonblocking frame delivery and pacing | Planned · scaffold only |
@@ -46,13 +47,11 @@ Development order: ge-gxm completion → ge-bench → adrenaline-native-res inte
 The live integration's existing capture regressions run in the NativeRes fork
 with `cargo test --locked -p nativeres-core ge_capture::tests`. They cover
 display-target writes, reused list IDs, and fresh command words across stalls.
-They do not establish the failure mechanism in retail games. For that evidence
-boundary and device status, see the fork's
-[M3 recovery notes](https://github.com/mrfiskare/adrenaline-native-res/blob/main/docs/m3-recovery.md).
+They do not show what a retail game needs: that takes a run on a Vita.
 
-Nothing is implemented yet. The implementation session will deliver either a host-testable Rust module
-with a fork patch, or a patch set against the fork's `core`, with `cargo test` host tests and documented
-target build steps. Until then there is nothing to build.
+`cargo run --release -p nativeres-core --example ge_capture_bench` in the fork times the capture on a PC with
+made-up scenes and prints a digest of what it sealed, to compare two revisions (`fuzz 500` for random frames).
+It comes with [the fork's pull request 2](https://github.com/mrfiskare/adrenaline-native-res/pull/2).
 
 ## Acceptance criteria
 
