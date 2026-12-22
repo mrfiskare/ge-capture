@@ -51,7 +51,7 @@ They do not show what a retail game needs: that takes a run on a Vita.
 
 `cargo run --release -p nativeres-core --example ge_capture_bench` in the fork times the capture on a PC with
 made-up scenes and prints a digest of what it sealed, to compare two revisions (`fuzz 500` for random frames).
-It comes with [the fork's pull request 4](https://github.com/mrfiskare/adrenaline-native-res/pull/4).
+It comes with [the fork's pull request 2](https://github.com/mrfiskare/adrenaline-native-res/pull/2).
 
 ## Acceptance criteria
 
